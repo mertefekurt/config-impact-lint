@@ -1,40 +1,32 @@
 # Config Impact Lint
 
-Score risky configuration diffs before deployment. I keep it small because this kind of check is most useful when it can run beside the work, not after the work has already shipped.
+This repository turns a tiny plain text into reviewable signals for configuration review.
 
-<img src="assets/readme-cover.svg" alt="Config Impact Lint cover" width="100%" />
+![Config Impact Lint cover](assets/readme-cover.svg)
 
-## Review checklist
+## Checks in plain language
 
-- [ ] timeout changed to a risky value (`sharp-timeout-change`, high)
-- [ ] cache appears disabled (`cache-disabled`, medium)
-- [ ] feature appears globally enabled (`global-feature-enable`, low)
+- `sharp-timeout-change` - timeout changed to a risky value (high); Run load and rollback checks before deploy..
+- `cache-disabled` - cache appears disabled (medium); Estimate load impact and warmup behavior..
+- `global-feature-enable` - feature appears globally enabled (low); Confirm staged rollout and monitoring..
 
-## Command path
+## Inspection line
+
+![Workflow diagram](assets/readme-diagram.svg)
+
+## Try the fixture
 
 ```bash
 git clone https://github.com/mertefekurt/config-impact-lint.git
 cd config-impact-lint
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 config-impact-lint examples/sample.txt
-config-impact-lint examples/sample.txt --json
 ```
 
-## Fixture worth keeping
+## Maintenance rhythm
 
-```text
-
-```
-
-## Files I look at first
-
-```text
-.github/        CI workflow
-examples/       sample inputs
-src/            package source
-tests/          test coverage
-.gitignore      project file
-pyproject.toml  package metadata
+```bash
+ruff check .
+pytest
+python -m config_impact_lint --help
 ```
