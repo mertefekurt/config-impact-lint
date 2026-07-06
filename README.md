@@ -1,71 +1,47 @@
-# config-impact-lint
+<img src="assets/readme-cover.svg" alt="Config Impact Lint cover" width="100%" />
 
-`config-impact-lint` is a small local CLI that score risky configuration diffs before deployment.
+# Config Impact Lint
 
-## Why it is useful
+Score risky configuration diffs before deployment.
 
-Small config edits can cause large production changes. This CLI gives reviewers a quick risk pass over config diffs and release notes.
-
-## Key features
-
-- reads text, JSON, JSONL, or CSV inputs
-- returns Markdown or JSON reports
-- supports severity-based CI exit codes
-- keeps all checks deterministic and offline
-- includes focused rules for this project:
-- `sharp-timeout-change`: timeout changed to a risky value
-- `cache-disabled`: cache appears disabled
-- `global-feature-enable`: feature appears globally enabled
-
-## Installation
-
-```bash
-python -m pip install -e ".[dev]"
-```
-
-## Usage
-
-```bash
-config-impact-lint examples/sample.txt
-config-impact-lint examples/sample.txt --json
-config-impact-lint path/to/input.txt --fail-on medium --out report.md
-python -m config_impact_lint --help
-```
-
-Example input:
-
-```text
-timeout changed from 30s to 1s cache disabled feature enabled for all
-```
-
-## CLI options
-
-```text
-config-impact-lint INPUT [--format auto|text|jsonl|csv|json] [--json]
-             [--fail-on low|medium|high] [--out PATH]
-```
-
-`INPUT` is any configuration diff or deployment notes. The tool exits with code `2` when findings meet the selected
-threshold, which makes it easy to use in GitHub Actions or release checks.
+![stack](https://img.shields.io/badge/stack-Python-dc2626?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-7c3aed?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-0891b2?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-b45309?style=flat-square)
 
 ## Workflow
 
-```mermaid
-flowchart LR
-    A[input file] --> B[format reader]
-    B --> C[project-specific rules]
-    C --> D[risk score]
-    D --> E[Markdown or JSON report]
-```
+1. Collect the review notes or exported records.
+2. Run `config-impact-lint` against the file.
+3. Read the findings in Markdown, or switch to JSON for automation.
+4. Fail CI only at the severity level you care about.
 
-## Tests
+## Checks
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `sharp-timeout-change` | high | timeout changed to a risky value |
+| `cache-disabled` | medium | cache appears disabled |
+| `global-feature-enable` | low | feature appears globally enabled |
+
+## Command line
 
 ```bash
-ruff check .
-pytest
-python -m config_impact_lint --help
+python -m pip install -e ".[dev]"
+config-impact-lint examples/sample.txt
+config-impact-lint examples/sample.txt --json --fail-on medium
 ```
 
-## License
+## Sample risky input
 
-MIT
+```text
+examples/sample.txt
+```
+
+## Project shape
+
+```text
+.github/        CI workflow
+examples/       sample inputs
+src/            package source
+tests/          test coverage
+.gitignore      project file
+pyproject.toml  package metadata
+```
