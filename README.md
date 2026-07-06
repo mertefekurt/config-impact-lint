@@ -1,41 +1,34 @@
-<img src="assets/readme-cover.svg" alt="Config Impact Lint cover" width="100%" />
-
 # Config Impact Lint
 
-Score risky configuration diffs before deployment.
+Score risky configuration diffs before deployment. I keep it small because this kind of check is most useful when it can run beside the work, not after the work has already shipped.
 
-![stack](https://img.shields.io/badge/stack-Python-dc2626?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-7c3aed?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-0891b2?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-b45309?style=flat-square)
+<img src="assets/readme-cover.svg" alt="Config Impact Lint cover" width="100%" />
 
-## Workflow
+## Review checklist
 
-1. Collect the review notes or exported records.
-2. Run `config-impact-lint` against the file.
-3. Read the findings in Markdown, or switch to JSON for automation.
-4. Fail CI only at the severity level you care about.
+- [ ] timeout changed to a risky value (`sharp-timeout-change`, high)
+- [ ] cache appears disabled (`cache-disabled`, medium)
+- [ ] feature appears globally enabled (`global-feature-enable`, low)
 
-## Checks
-
-| Rule | Severity | What it catches |
-| --- | --- | --- |
-| `sharp-timeout-change` | high | timeout changed to a risky value |
-| `cache-disabled` | medium | cache appears disabled |
-| `global-feature-enable` | low | feature appears globally enabled |
-
-## Command line
+## Command path
 
 ```bash
+git clone https://github.com/mertefekurt/config-impact-lint.git
+cd config-impact-lint
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ".[dev]"
 config-impact-lint examples/sample.txt
-config-impact-lint examples/sample.txt --json --fail-on medium
+config-impact-lint examples/sample.txt --json
 ```
 
-## Sample risky input
+## Fixture worth keeping
 
 ```text
-examples/sample.txt
+
 ```
 
-## Project shape
+## Files I look at first
 
 ```text
 .github/        CI workflow
