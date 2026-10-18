@@ -1,20 +1,12 @@
 # Config Impact Lint
 
-This repository turns a tiny plain text into reviewable signals for configuration review.
-
 ![Config Impact Lint cover](assets/readme-cover.svg)
 
-## Checks in plain language
+Score risky configuration diffs before deployment.
 
-- `sharp-timeout-change` - timeout changed to a risky value (high); Run load and rollback checks before deploy..
-- `cache-disabled` - cache appears disabled (medium); Estimate load impact and warmup behavior..
-- `global-feature-enable` - feature appears globally enabled (low); Confirm staged rollout and monitoring..
+`Python`
 
-## Inspection line
-
-![Workflow diagram](assets/readme-diagram.svg)
-
-## Try the fixture
+## Start here
 
 ```bash
 git clone https://github.com/mertefekurt/config-impact-lint.git
@@ -23,10 +15,8 @@ python -m pip install -e ".[dev]"
 config-impact-lint examples/sample.txt
 ```
 
-## Maintenance rhythm
+## Repository
 
-```bash
-ruff check .
-pytest
-python -m config_impact_lint --help
-```
+[Open the source on GitHub →](https://github.com/mertefekurt/config-impact-lint)
+
+[MIT License](LICENSE)
